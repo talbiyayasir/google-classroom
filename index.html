@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Classroom Simple Clone</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f3f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #1a73e8;
+    }
+
+    .btn {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .btn:hover {
+      background: #0b57d0;
+    }
+
+    .form-box {
+      display: none;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+      width: 320px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .class-card {
+      background: white;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 8px;
+      display: inline-block;
+      width: 220px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .class-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .class-card h3 {
+      margin: 0 0 10px 0;
+      color: #1a73e8;
+    }
+
+    .class-card p {
+      margin: 4px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 My Classes</h1>
+  <button class="btn" onclick="toggleForm()">+ Create Class</button>
+
+  <div class="form-box" id="createForm">
+    <input type="text" id="className" placeholder="Class Name">
+    <input type="text" id="section" placeholder="Section">
+    <input type="text" id="subject" placeholder="Subject">
+    <input type="text" id="room" placeholder="Room">
+    <button class="btn" onclick="createClass()">Create</button>
+  </div>
+
+  <div id="classContainer"></div>
+
+<script>
+  function toggleForm() {
+    const form = document.getElementById('createForm');
+    form.style.display = form.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function createClass() {
+    const name = document.getElementById('className').value.trim();
+    const section = document.getElementById('section').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const room = document.getElementById('room').value.trim();
+
+    if (name === "" || subject === "") {
+      alert("Please enter Class Name and Subject!");
+      return;
+    }
+
+    const card = document.createElement('div');
+    card.className = "class-card";
+    card.innerHTML = `
+      <h3>${name}</h3>
+      <p><b>Section:</b> ${section || "-"}</p>
+      <p><b>Subject:</b> ${subject}</p>
+      <p><b>Room:</b> ${room || "-"}</p>
+    `;
+
+    document.getElementById('classContainer').appendChild(card);
+
+    // Reset form
+    document.getElementById('className').value = "";
+    document.getElementById('section').value = "";
+    document.getElementById('subject').value = "";
+    document.getElementById('room').value = "";
+    document.getElementById('createForm').style.display = "none";
+  }
+</script>
+
+</body>
+</html>
